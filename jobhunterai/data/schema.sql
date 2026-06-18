@@ -1,0 +1,14 @@
+-- ===========================================================================
+-- JobHunterAI — schema reference
+-- ===========================================================================
+-- This file is a POINTER, not the applied schema.
+--
+-- The authoritative schema is the ordered set of migrations in
+--   jobhunterai/data/migrations/NNNN_*.sql
+-- applied at startup by jobhunterai.data.db.Database.migrate().
+--
+-- To inspect the live schema:
+--   sqlite3 data/jobhunter.db ".schema"
+--
+-- Do NOT edit table definitions here; add a new migration instead.
+-- ===========================================================================

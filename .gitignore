@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# JobHunterAI runtime data (user-specific, never commit)
+/data/jobhunter.db
+/data/jobhunter.db-wal
+/data/jobhunter.db-shm
+/data/output/
+/logs/
+# Playwright persistent browser profile (contains login session/cookies — NEVER commit)
+/data/.browser/
+/data/cv/*
+/data/knowledge/*
+!/data/cv/.gitkeep
+!/data/knowledge/.gitkeep
+
+# User config + SECRETS (API keys, notification tokens/passwords) — never commit
+/data/*.csv
+/data/*.json
+/data/skills.xlsx
+/data/sources.xlsx
+/data/search_profiles.xlsx
+/data/answers.xlsx
+
+# Personal documents — CVs live in data/cv/ (ignored), NEVER at the repo root
+/*.pdf
+/*.docx
+/*.doc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

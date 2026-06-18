@@ -1,0 +1,27 @@
+Senior QA Engineer - Fintech (Riyadh, Saudi Arabia)
+
+About the role:
+We are a fast-growing fintech company in Riyadh building digital banking and
+payments products. We are looking for a Senior QA Engineer to own quality across
+web and mobile platforms in a regulated, SAMA-compliant environment.
+
+Responsibilities:
+- Design risk-based test strategies and own the full STLC across squads.
+- Perform functional, regression, integration and UAT testing.
+- Build and maintain API test automation and end-to-end UI automation.
+- Collaborate with developers in an Agile/Scrum environment (shift-left).
+- Validate payment flows and core banking integrations.
+
+Requirements:
+- 4+ years of QA experience, with strong manual and automation testing.
+- Must have hands-on experience with API testing (Postman) and SQL.
+- Proven experience automating tests with Selenium or Playwright.
+- Solid understanding of CI/CD pipelines and defect management in Jira.
+- Experience testing banking, fintech or payments platforms is essential.
+- ISTQB certification required.
+
+Nice to have:
+- Experience with Cypress is a plus.
+- Familiarity with performance testing using JMeter.
+- Exposure to AWS or Azure cloud environments is desirable.
+- Kubernetes and Docker knowledge would be great.

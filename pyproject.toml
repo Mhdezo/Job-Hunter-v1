@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jobhunterai"
+version = "0.1.0"
+description = "JobHunterAI — local Personal ATS, job intelligence & career research assistant (KSA/UAE/Qatar)"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{ name = "JobHunterAI" }]
+license = { text = "Proprietary" }
+
+# Runtime dependencies. Pinned with lower bounds; everything runs locally, no paid APIs.
+dependencies = [
+    "openpyxl>=3.1.5",        # XLSX read/write (config + reports)
+    "pandas>=2.2.0",          # tabular ops for reporting
+    "python-docx>=1.1.2",     # DOCX CV parsing + cover-letter generation
+    "pdfminer.six>=20240706", # PDF CV text extraction
+    "playwright>=1.49.0",     # scraping (single browser, sequential) — Phase 3
+    "customtkinter>=5.2.2",   # desktop UI — Phase 5
+    "watchdog>=6.0.0",        # hot-reload of config files — Phase 8
+    "rapidfuzz>=3.10.0",      # fuzzy matching (question bank, skill aliases)
+    "scikit-learn>=1.5.0",    # TF-IDF lightweight embedding matcher — Phase 2
+    "numpy>=1.26.0",
+    "reportlab>=4.2.0",       # PDF export fallback (no MS Word needed) — Phase 6
+    "python-dateutil>=2.9.0", # robust posting-date parsing
+]
+
+[project.optional-dependencies]
+# Optional semantic backend (opt-in). ~80MB ONNX model, CPU-only, not an LLM.
+embeddings = ["fastembed>=0.4.0"]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.7.0",
+    "mypy>=1.13.0",
+]
+
+[project.scripts]
+jobhunterai = "jobhunterai.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["jobhunterai"]
+
+[tool.hatch.build]
+# Ship the SQL DDL and migration files inside the package.
+include = ["jobhunterai/data/schema.sql", "jobhunterai/data/migrations/*.sql"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
